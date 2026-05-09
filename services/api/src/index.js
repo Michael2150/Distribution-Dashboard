@@ -1,28 +1,11 @@
 // Load environment variables from .env file
 require('dotenv').config();
 
-// Import necessary modules
 const express = require('express');
-const redis = require('redis');
-const { Pool } = require('pg');
+const dataRouter = require('./routes/data');
 
-// Create Express app
 const app = express();
 const PORT = process.env.PORT || 8080;
-
-// Set up Redis client
-const redisClient = redis.createClient({ url: process.env.REDIS_URL });
-redisClient.on('error', (err) => console.log('Redis error', err));
-redisClient.connect();
-
-// Set up PostgreSQL connection pool
-const pgPool = new Pool({
-    host: process.env.PG_HOST,
-    port: process.env.PG_PORT,
-    database: process.env.PG_DATABASE,
-    user: process.env.PG_USER,
-    password: process.env.PG_PASSWORD,
-});
 
 // Set up middleware to parse JSON request bodies
 app.use(express.json());
@@ -35,3 +18,13 @@ app.listen(PORT, (error) =>{
         console.log("Error occurred, server can't start", error);
     }
 );
+
+app.get("/", (req, res) => {
+    res.json({ message: "Hello World!" });
+});
+
+app.use('/data', dataRouter);
+
+app.get("/health", (req, res) => {
+    res.json({ status: "OK" });
+});
