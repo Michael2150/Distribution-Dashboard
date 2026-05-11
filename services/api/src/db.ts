@@ -1,4 +1,4 @@
-import { Pool } from 'pg';
+import { Pool } from "pg";
 
 const pgPool = new Pool({
     host: process.env.PG_HOST,
